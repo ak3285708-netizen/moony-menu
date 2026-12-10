@@ -3,7 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOONY | Меню киоска</title>
+    <title>MOONY — нью-йоркское печенье | ТЦ Гринвич, Екатеринбург</title>
+    <meta name="description" content="MOONY — нью-йоркское печенье и синабоны ручной работы. Киоск в ТЦ «Гринвич», Екатеринбург. Доставка по городу, предзаказ, новогодние боксы. Ежедневно 10:00–22:00.">
+    <link rel="canonical" href="https://ak3285708-netizen.github.io/moony-menu/">
+    <meta name="theme-color" content="#8A8AD6">
+    <meta name="geo.region" content="RU-SVE"><meta name="geo.placename" content="Екатеринбург">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+    <!-- Open Graph: превью при отправке ссылки в Telegram/WhatsApp/Instagram -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MOONY — нью-йоркское печенье">
+    <meta property="og:description" content="MOONY — нью-йоркское печенье и синабоны ручной работы. Киоск в ТЦ «Гринвич», Екатеринбург. Доставка по городу, предзаказ, новогодние боксы. Ежедневно 10:00–22:00.">
+    <meta property="og:image" content="https://ak3285708-netizen.github.io/moony-menu/images/ferrero.jpg">
+    <meta property="og:url" content="https://ak3285708-netizen.github.io/moony-menu/">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Bakery","name":"MOONY",
+      "description":"MOONY — нью-йоркское печенье и синабоны ручной работы. Киоск в ТЦ «Гринвич», Екатеринбург. Доставка по городу, предзаказ, новогодние боксы. Ежедневно 10:00–22:00.","image":"https://ak3285708-netizen.github.io/moony-menu/images/ferrero.jpg","url":"https://ak3285708-netizen.github.io/moony-menu/",
+      "servesCuisine":"Печенье, десерты, синабоны","priceRange":"270–370 ₽",
+      "address":{"@type":"PostalAddress","streetAddress":"ТЦ Гринвич, 0 уровень","addressLocality":"Екатеринбург","addressCountry":"RU"},
+      "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"22:00"},
+      "sameAs":["https://t.me/moony_thecookie","https://instagram.com/moony_thecookie","https://tiktok.com/@moony_thecookie"]}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -115,8 +137,8 @@
 
         .menu-nav button {
             background: transparent;
-            border: 2px solid var(--lavender-primary);
-            color: var(--lavender-primary);
+            border: 2px solid var(--lavender-dark);
+            color: var(--lavender-dark);
             padding: 10px 16px;
             border-radius: 10px;
             font-family: 'Inter', sans-serif;
@@ -289,7 +311,7 @@
             font-size: 0.9rem;
             color: var(--white);
             font-weight: 600;
-            background: var(--lavender-primary);
+            background: var(--lavender-dark);
             padding: 6px 12px;
             border-radius: 15px;
         }
@@ -751,6 +773,23 @@
         }
         .peek::before { content:"👀 "; }
 
+        /* Уважаем системную настройку «меньше движения» */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; scroll-behavior: auto !important; }
+            .flipwrap .face { transition: opacity .2s ease; }
+            .product-card:hover, .loyalty-card:hover, .info-box:hover,
+            .menu-nav button:hover, .contact-link-info:hover { transform: none !important; }
+        }
+
+        /* Плавающая кнопка «Заказать» — ненавязчивая, слева снизу */
+        .order-fab{position:fixed;left:20px;bottom:24px;z-index:1500;display:flex;align-items:center;gap:8px;
+            background:rgba(138,138,214,.92);color:#fff;text-decoration:none;font-family:'Inter',sans-serif;
+            font-weight:600;font-size:.92rem;padding:11px 18px;border-radius:999px;
+            box-shadow:0 6px 18px rgba(138,138,214,.35);backdrop-filter:blur(4px);
+            opacity:.92;transition:opacity .25s ease,transform .25s ease}
+        .order-fab:hover{opacity:1;transform:translateY(-2px)}
+        .order-fab .ic{font-size:1.05rem;line-height:1}
+        @media(max-width:480px){.order-fab{left:14px;bottom:16px;font-size:.85rem;padding:9px 15px}}
     </style>
 </head>
 <body>
@@ -767,11 +806,11 @@
 
     <div class="menu-nav-container" id="menuNavContainer">
         <nav class="menu-nav" id="stickyNav">
-            <button class="active" onclick="showSection('cookies')"><span>🍪</span> Печенье</button>
-            <button onclick="showSection('synabons')"><span>🌀</span> Синабоны</button>
-            <button onclick="showSection('delivery')"><span>🚀</span> Доставка</button>
-            <button onclick="showSection('loyalty')"><span>🎁</span> Системы лояльности</button>
-            <button onclick="showSection('info')"><span>ℹ️</span> О MOONY</button>
+            <button class="active" onclick="showSection('cookies', event)"><span>🍪</span> Печенье</button>
+            <button onclick="showSection('synabons', event)"><span>🌀</span> Синабоны</button>
+            <button onclick="showSection('delivery', event)"><span>🚀</span> Доставка</button>
+            <button onclick="showSection('loyalty', event)"><span>🎁</span> Системы лояльности</button>
+            <button onclick="showSection('info', event)"><span>ℹ️</span> О MOONY</button>
         </nav>
     </div>
 
@@ -783,7 +822,7 @@
             <div class="lineup-head"><span><span class="snow">❄</span>Новогодняя линейка<span class="snow">❄</span></span></div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/ferrero.jpg" alt="Ферреро Роше" onerror="this.style.display='none'"><img class="face back" src="images/ferrero-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/ferrero.jpg" alt="Ферреро Роше" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/ferrero-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Ферреро Роше</h3>
                 <p class="product-desc">Тот самый Ferrero Rocher, теперь больше и теплее, с сердцевиной из молочного шоколада, тягучей Nutella, хрустящего слоя и рубленого фундука.<br>А сверху — шоколадная шапка, что продолжает тот же вкус, украшенная съедобным золотом.</p>
                 <div class="product-details">
@@ -793,7 +832,7 @@
             </div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/rafaello.jpg" alt="Рафаэлло" onerror="this.style.display='none'"><img class="face back" src="images/rafaello-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/rafaello.jpg" alt="Рафаэлло" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/rafaello-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Рафаэлло</h3>
                 <p class="product-desc">Любимая конфета Рафаэлло — теперь внутри печенья. Мы воссоздали ту самую незабываемую начинку: нежная, сливочная, тягучая сердцевина, с кокосом и цельным миндалём.<br>Сверху — белый шоколад и щедрая кокосовая шубка.</p>
                 <div class="product-details">
@@ -803,7 +842,7 @@
             </div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/mm.jpg" alt="M&amp;M's" onerror="this.style.display='none'"><img class="face back" src="images/mm-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/mm.jpg" alt="M&amp;M's" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/mm-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">M&amp;M's</h3>
                 <p class="product-desc">Яркое, хрустящее, детское! Нежное тесто, а внутри — целая россыпь цветных M&amp;M's с арахисом.<br>Наполовину утоплено в белом шоколаде и осыпано праздничными спринклами.</p>
                 <div class="product-details">
@@ -815,7 +854,7 @@
             <div class="lineup-head"><span>Любимая классика</span></div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/kinder.jpg" alt="Киндер" onerror="this.style.display='none'"><img class="face back" src="images/kinder-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/kinder.jpg" alt="Киндер" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/kinder-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Киндер</h3>
                 <p class="product-desc">Создано по мотивам самой нежной шоколадки. Румяная хрустящая корочка снаружи. Тесто обволакивает оригинальную шоколадку Kinder, вместе с молочным и белым шоколадом.</p>
                 <div class="product-details">
@@ -825,7 +864,7 @@
             </div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/krasny-barhat.jpg" alt="Красный бархат" onerror="this.style.display='none'"><img class="face back" src="images/barhat-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/krasny-barhat.jpg" alt="Красный бархат" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/barhat-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Красный бархат</h3>
                 <p class="product-desc">Внебрачный сын чизкейка и охотник за твоим сердцем! Кремчиз, белый шоколад и балдежное нежное тесто.</p>
                 <div class="product-details">
@@ -835,7 +874,7 @@
             </div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/kinder-bueno.jpg" alt="Киндер Буэно" onerror="this.style.display='none'"><img class="face back" src="images/bueno-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/kinder-bueno.jpg" alt="Киндер Буэно" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/bueno-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Киндер Буэно</h3>
                 <p class="product-desc">Сливочная молочно-ореховая начинка, точь-в-точь как в хрустящих палочках Киндер Буэно! Печенье наполнено молочным и белым шоколадом и украшено любимой вафлей Буэно.</p>
                 <div class="product-details">
@@ -845,7 +884,7 @@
             </div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/nutella.jpg" alt="Нутелла" onerror="this.style.display='none'"><img class="face back" src="images/nutella-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/nutella.jpg" alt="Нутелла" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/nutella-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Нутелла</h3>
                 <p class="product-desc">Хрустящее снаружи и очень нежное, тягучее внутри. Шоколадные капли и печенье полное начинки из оригинальной пасты Nutella.</p>
                 <div class="product-details">
@@ -855,7 +894,7 @@
             </div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/dubai.jpg" alt="Дубайский Шоколад" onerror="this.style.display='none'"><img class="face back" src="images/dubai-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/dubai.jpg" alt="Дубайский Шоколад" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/dubai-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Дубайский Шоколад</h3>
                 <p class="product-desc">Хрустящее обжаренное тесто катаифи обваливает 100% фисташковая паста в дуэте с капелькой тахини, чтобы воспроизвести тот самый, известный на весь мир, вкус начинки Дубайского шоколада. И всё это — в нежнейшем шоколадном тесте с вкраплениями молочного шоколада.</p>
                 <div class="product-details">
@@ -865,7 +904,7 @@
             </div>
 
             <div class="product-card">
-                <div class="flipwrap"><img class="face front" src="images/hani.jpg" alt="Хани Джой" onerror="this.style.display='none'"><img class="face back" src="images/hani-razrez.png" alt=""><span class="peek">нажми</span></div>
+                <div class="flipwrap"><img class="face front" decoding="async" width="600" height="600" src="images/hani.jpg" alt="Хани Джой" onerror="this.style.display='none'"><img class="face back" loading="lazy" decoding="async" width="660" height="820" src="images/hani-razrez.webp" alt=""><span class="peek">нажми</span></div>
                 <h3 class="product-name">Хани Джой</h3>
                 <p class="product-desc">Хрустящие кукурузные хлопья, карамелизованные в мёде, и нежный молочный и белый шоколад в тесте и сердцевине. Незабываемо хрустящее печенье! Как самый завтрак из детства — хлопья с молоком, только теперь спрятанный в печенье!</p>
                 <div class="product-details">
@@ -883,7 +922,7 @@
 
         <div class="products-container">
             <div class="product-card">
-                <img class="product-img" src="images/banoffee-synabon.jpg" alt="Баноффи" onerror="this.style.display='none'">
+                <img class="product-img" loading="lazy" decoding="async" width="600" height="600" src="images/banoffee-synabon.jpg" alt="Баноффи" onerror="this.style.display='none'">
                 <h3 class="product-name">Баноффи</h3>
                 <p class="product-desc">Тёплая прослойка из молочного шоколада и какао, сверху воздушный крем на кремчизе, бананы и подтёки карамели. Как настоящий банофи-пай, только мягче.</p>
                 <div class="product-details">
@@ -892,7 +931,7 @@
             </div>
 
             <div class="product-card">
-                <img class="product-img" src="images/malina-synabon.jpg" alt="Малина" onerror="this.style.display='none'">
+                <img class="product-img" loading="lazy" decoding="async" width="600" height="600" src="images/malina-synabon.jpg" alt="Малина" onerror="this.style.display='none'">
                 <h3 class="product-name">Малина</h3>
                 <p class="product-desc">Внутри джем из свежей малины и белый шоколад — тает между слоями и смягчает кислинку. Сверху кремчиз-крем с малиновым пюре, свежая малина и сублимированная малина. Ягодный и не приторный.</p>
                 <div class="product-details">
@@ -901,7 +940,7 @@
             </div>
 
             <div class="product-card">
-                <img class="product-img" src="images/nutella-synabon.jpg" alt="Нутелла" onerror="this.style.display='none'">
+                <img class="product-img" loading="lazy" decoding="async" width="600" height="600" src="images/nutella-synabon.jpg" alt="Нутелла" onerror="this.style.display='none'">
                 <h3 class="product-name">Нутелла</h3>
                 <p class="product-desc">Шоколадная булочка, пропитанная нутеллой в каждом слое, с обжаренным фундуком внутри и снаружи. Сверху тёмный шоколадный ганаш.</p>
                 <div class="product-details">
@@ -910,7 +949,7 @@
             </div>
 
             <div class="product-card">
-                <img class="product-img" src="images/dubai-synabon.jpg" alt="Дубайский" onerror="this.style.display='none'">
+                <img class="product-img" loading="lazy" decoding="async" width="600" height="600" src="images/dubai-synabon.jpg" alt="Дубайский" onerror="this.style.display='none'">
                 <h3 class="product-name">Дубайский</h3>
                 <p class="product-desc">Шоколадное тесто, внутри фисташковая паста, тающий молочный шоколад и хрустящий катаифи. Тот самый дубайский — только в форме синабона.</p>
                 <div class="product-details">
@@ -1090,7 +1129,7 @@
     </footer>
 
     <script>
-        function showSection(sectionId) {
+        function showSection(sectionId, evt) {
             document.querySelectorAll('.menu-section').forEach(section => {
                 section.classList.remove('active');
             });
@@ -1098,7 +1137,7 @@
                 button.classList.remove('active');
             });
             document.getElementById(sectionId).classList.add('active');
-            event.currentTarget.classList.add('active');
+            (evt && evt.currentTarget ? evt.currentTarget : (window.event&&window.event.currentTarget)).classList.add('active');
             document.getElementById(sectionId).scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
@@ -1199,15 +1238,17 @@
 
 <script>
 (function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.flipwrap').forEach(function(w,i){
     var timer;
     function flip(){ w.classList.toggle('flipped'); }
     function loop(){ flip(); timer=setTimeout(loop, 3800); }
-    timer=setTimeout(loop, 1800 + i*450);
-    w.addEventListener('click', function(){ clearTimeout(timer); flip(); timer=setTimeout(loop, 6000); });
+    if(!reduce){ timer=setTimeout(loop, 1800 + i*450); }
+    w.addEventListener('click', function(){ clearTimeout(timer); flip(); if(!reduce){ timer=setTimeout(loop, 6000); } });
   });
 })();
 </script>
 
+<a class="order-fab" href="https://t.me/moony_thecookie" target="_blank" rel="noopener" aria-label="Заказать в Telegram"><span class="ic">✈️</span> Заказать</a>
 </body>
 </html>
